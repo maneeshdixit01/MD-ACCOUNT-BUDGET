@@ -1,3 +1,4 @@
+
 name: Build Signed Android App with Custom Logo & AdMob
 
 on:
@@ -61,10 +62,10 @@ jobs:
             sed -i -E 's/(targetSdkVersion\s*=\s*)[0-9]+/\136/g' android/variables.gradle
           fi
 
-          # Update versionCode to 2 and versionName to 1.1 in app/build.gradle safely
+          # Update versionCode to 3 and versionName to 1.2
           if [ -f "android/app/build.gradle" ]; then
-            sed -i -E 's/(versionCode\s+)[0-9]+/\12/g' android/app/build.gradle
-            sed -i -E 's/(versionName\s+")[^"]*(")/\11.1\2/g' android/app/build.gradle
+            sed -i -E 's/(versionCode\s+)[0-9]+/\13/g' android/app/build.gradle
+            sed -i -E 's/(versionName\s+")[^"]*(")/\11.2\2/g' android/app/build.gradle
           fi
 
           mkdir -p assets
