@@ -204,6 +204,7 @@ body.privacy .moneyval,body.privacy .metric strong,body.privacy .amount,body.pri
 <button class="drawer-link" data-page="history"><span>▣</span><span data-i18n="passbook">पासबुक</span></button>
 <button class="drawer-link" data-page="graph"><span>▥</span><span data-i18n="charts_alerts">चार्ट एंड अलर्ट</span></button>
 <button class="drawer-link" data-page="tools"><span>⚙</span><span data-i18n="tools">अन्य सुविधाएँ</span></button>
+<button class="drawer-link" data-page="howto"><span>ⓘ</span><span data-i18n="how_to_use">How to Use</span></button>
 <button class="drawer-link" data-page="profile"><span>👤</span><span data-i18n="profile">मेरी प्रोफाइल</span></button>
 <div class="notice" data-i18n="data_notice">डेटा इसी ब्राउज़र में सेव होता है। नियमित बैकअप लें।</div>
 </aside>
@@ -227,6 +228,17 @@ body.privacy .moneyval,body.privacy .metric strong,body.privacy .amount,body.pri
   <div id="monthSavingDetail" class="card hidden" aria-live="polite"></div>
 </section>
 
+<section id="howto" class="page"><h2 class="section-title" data-i18n="how_to_use">How to Use</h2><div class="card" style="line-height:1.65">
+  <div class="notice" style="margin-bottom:12px"><strong data-i18n="how_first_title">नए उपयोगकर्ताओं के लिए जरूरी सूचना</strong><p data-i18n="how_first">ऐप का उपयोग शुरू करने से पहले Accounts सेक्शन में अपने Cash, Bank, Credit Card और Loan Accounts बनाएँ। इसके बाद Entry सेक्शन में अपनी आय और खर्च की मदें जोड़ें। खाते बनाए बिना Entry में खाते दिखाई नहीं देंगे।</p></div>
+  <h3 data-i18n="how_accounts_title">1. सबसे पहले अपने Accounts बनाएँ</h3><p data-i18n="how_accounts">Cash, Bank, Credit Card, Bank Loan और जरूरत के अनुसार अन्य खाते बनाएँ। Family Loan के लिए व्यक्ति के नाम से एक ही खाता बनाएँ।</p>
+  <h3 data-i18n="how_categories_title">2. आय और खर्च की मदें बनाएँ</h3><p data-i18n="how_categories">Entry में जाकर सैलरी के अलावा किराया, व्यवसाय या अन्य आय के स्रोत जोड़ें। खर्च में पेट्रोल, डीजल, राशन, बिजली आदि की मदें बनाएँ।</p>
+  <h3 data-i18n="how_entries_title">3. नियमित Entries शुरू करें</h3><p data-i18n="how_entries">आय, खर्च, जमा, निकासी, EMI और अन्य लेन-देन सही खाते, तारीख और राशि के साथ दर्ज करें।</p>
+  <h3 data-i18n="how_interest_title">4. Interest / Reward का उपयोग</h3><p data-i18n="how_interest">किसी खाते में ब्याज मिलने या ब्याज लगने पर Interest / Penalty / Reward टैब से उसे दर्ज करें। बैंक या खाते में मिले Reward को भी यहीं दर्ज करें।</p>
+  <h3 data-i18n="how_reports_title">5. Dashboard, Passbook और Charts देखें</h3><p data-i18n="how_reports">Dashboard पर आय, खर्च, बचत और नेटवर्थ देखें। Passbook में लेन-देन का रिकॉर्ड और Charts & Alerts में वित्तीय विश्लेषण देखें।</p>
+  <h3 data-i18n="how_backup_title">6. नियमित Backup लें</h3><p data-i18n="how_backup">समय-समय पर डेटा का Backup लें, ताकि मोबाइल बदलने या ऐप का डेटा हटने पर रिकॉर्ड सुरक्षित रहे।</p>
+  <hr><strong data-i18n="how_rules_title">कुछ जरूरी नियम</strong><ol><li data-i18n="how_rule1">पहले खाते बनाएँ, फिर एंट्री शुरू करें।</li><li data-i18n="how_rule2">हर लेन-देन की सही और समय पर एंट्री करें।</li><li data-i18n="how_rule3">एक ही लेन-देन की दो बार एंट्री न करें।</li><li data-i18n="how_rule4">ब्याज और Reward के लिए संबंधित टैब का उपयोग करें।</li><li data-i18n="how_rule5">नियमित रूप से Backup लेते रहें।</li></ol>
+</div></section>
+
 <section id="accounts" class="page"><h2 class="section-title" data-i18n="accounts">खाते</h2>
 <div class="subtabs">
 <button class="subtile active" onclick="accountView('add')"><span class="ico">＋</span><strong data-i18n="add_acc">खाते जोड़ें</strong><small data-i18n="add_acc_desc">बैंक, कार्ड, लोन, निवेश और अन्य खाते</small></button>
@@ -241,8 +253,7 @@ body.privacy .moneyval,body.privacy .metric strong,body.privacy .amount,body.pri
 <option value="bank" data-i18n="bank">बैंक / सैलरी खाता</option>
 <option value="card" data-i18n="card">क्रेडिट कार्ड</option>
 <option value="loan" data-i18n="loan">बैंक लोन</option>
-<option value="familygiven" data-i18n="fam_given">पारिवारिक लोन (जो दिया है)</option>
-<option value="familytaken" data-i18n="fam_taken">पारिवारिक लोन (जो लिया है)</option>
+<option value="familyloan" data-i18n="family_loan">पारिवारिक लोन</option>
 <option value="investment" data-i18n="invest">जमा खाता / पब्लिक इन्वेस्टमेंट</option>
 <option value="gold" data-i18n="gold">सोना (Gold)</option>
 <option value="silver" data-i18n="silver">चांदी (Silver)</option>
@@ -523,6 +534,27 @@ const dict = {
   charts_alerts: {hi:"चार्ट एंड अलर्ट", en:"Charts & Alerts"},
   tools: {hi:"अन्य सुविधाएँ", en:"Other Tools"},
   profile: {hi:"मेरी प्रोफाइल", en:"My Profile"},
+  how_to_use:{hi:"कैसे इस्तेमाल करें",en:"How to Use"},
+  how_first_title:{hi:"नए उपयोगकर्ताओं के लिए जरूरी सूचना",en:"Important for new users"},
+  how_first:{hi:"ऐप का उपयोग शुरू करने से पहले Accounts सेक्शन में अपने Cash, Bank, Credit Card और Loan Accounts बनाएँ। इसके बाद Entry सेक्शन में अपनी आय और खर्च की मदें जोड़ें। खाते बनाए बिना Entry में खाते दिखाई नहीं देंगे।",en:"Before using the app, create your Cash, Bank, Credit Card and Loan accounts in Accounts. Then add your income and expense categories in Entry. Accounts will not appear in Entry until you create them."},
+  how_accounts_title:{hi:"1. सबसे पहले अपने Accounts बनाएँ",en:"1. Create your accounts first"},
+  how_accounts:{hi:"Cash, Bank, Credit Card, Bank Loan और जरूरत के अनुसार अन्य खाते बनाएँ। Family Loan के लिए व्यक्ति के नाम से एक ही खाता बनाएँ।",en:"Create Cash, Bank, Credit Card, Bank Loan and other required accounts. Create only one Family Loan account for each person."},
+  how_categories_title:{hi:"2. आय और खर्च की मदें बनाएँ",en:"2. Add income and expense categories"},
+  how_categories:{hi:"Entry में जाकर सैलरी के अलावा किराया, व्यवसाय या अन्य आय के स्रोत जोड़ें। खर्च में पेट्रोल, डीजल, राशन, बिजली आदि की मदें बनाएँ।",en:"In Entry, add income sources such as rent, business or other income besides salary. Add expense categories such as petrol, diesel, groceries and electricity."},
+  how_entries_title:{hi:"3. नियमित Entries शुरू करें",en:"3. Start recording entries"},
+  how_entries:{hi:"आय, खर्च, जमा, निकासी, EMI और अन्य लेन-देन सही खाते, तारीख और राशि के साथ दर्ज करें।",en:"Record income, expenses, deposits, withdrawals, EMIs and other transactions with the correct account, date and amount."},
+  how_interest_title:{hi:"4. Interest / Reward का उपयोग",en:"4. Use Interest / Reward"},
+  how_interest:{hi:"किसी खाते में ब्याज मिलने या ब्याज लगने पर Interest / Penalty / Reward टैब से उसे दर्ज करें। बैंक या खाते में मिले Reward को भी यहीं दर्ज करें।",en:"Use the Interest / Penalty / Reward tab when interest is credited to or charged on an account. Record account rewards here as well."},
+  how_reports_title:{hi:"5. Dashboard, Passbook और Charts देखें",en:"5. Review Dashboard, Passbook and Charts"},
+  how_reports:{hi:"Dashboard पर आय, खर्च, बचत और नेटवर्थ देखें। Passbook में लेन-देन का रिकॉर्ड और Charts & Alerts में वित्तीय विश्लेषण देखें।",en:"Review income, expenses, savings and net worth on Dashboard, transactions in Passbook, and financial analysis in Charts & Alerts."},
+  how_backup_title:{hi:"6. नियमित Backup लें",en:"6. Take regular backups"},
+  how_backup:{hi:"समय-समय पर डेटा का Backup लें, ताकि मोबाइल बदलने या ऐप का डेटा हटने पर रिकॉर्ड सुरक्षित रहे।",en:"Back up your data regularly so your records remain safe if you change phones or app data is cleared."},
+  how_rules_title:{hi:"कुछ जरूरी नियम",en:"Important rules"},
+  how_rule1:{hi:"पहले खाते बनाएँ, फिर एंट्री शुरू करें।",en:"Create accounts before recording entries."},
+  how_rule2:{hi:"हर लेन-देन की सही और समय पर एंट्री करें।",en:"Record every transaction accurately and on time."},
+  how_rule3:{hi:"एक ही लेन-देन की दो बार एंट्री न करें।",en:"Do not record the same transaction twice."},
+  how_rule4:{hi:"ब्याज और Reward के लिए संबंधित टैब का उपयोग करें।",en:"Use the relevant tab for interest and rewards."},
+  how_rule5:{hi:"नियमित रूप से Backup लेते रहें।",en:"Keep taking regular backups."},
   quick_entry: {hi:"क्विक एंट्री", en:"Quick Entry"},
   month_saving: {hi:"महीने में अब तक की बचत", en:"Savings so far this month"},
   privacy_msg: {hi:"आपका समस्त डेटा आपके फोन में सुरक्षित है, इसलिए कृपया नियमित बैकअप लेते रहें।", en:"All your data is safe on your phone, so please take regular backups."},
@@ -959,6 +991,13 @@ function load(){
     d.monthDays=Number(d.monthDays)||30;
     d.accounts=d.accounts.map(a=>({rate:0,limit:0,available:0,emi:0,weight:0,...a}));
     d.txns=d.txns.map(t=>({...t,changes:Array.isArray(t.changes)?t.changes:[]}));
+    /* Legacy family-loan migration: debit balance = receivable (+), credit balance = payable (-). */
+    const legacyTakenIds=new Set(d.accounts.filter(a=>a.type==='familytaken').map(a=>a.id));
+    d.accounts.forEach(a=>{if(a.type==='familygiven'){a.type='familyloan';a.balance=Math.abs(Number(a.balance)||0);}else if(a.type==='familytaken'){a.type='familyloan';a.balance=-Math.abs(Number(a.balance)||0);}});
+    if(legacyTakenIds.size)d.txns.forEach(tx=>{(tx.changes||[]).forEach(c=>{if(legacyTakenIds.has(c.id)&&c.field==='balance')c.delta=-c.delta;})});
+    /* Merge old Given/Taken accounts for the same person into one signed ledger. */
+    const familyByName=new Map();
+    d.accounts.filter(a=>a.type==='familyloan').forEach(a=>{const key=(a.name||'').trim().toLowerCase();if(!key)return;if(!familyByName.has(key)){familyByName.set(key,a);return;}const keep=familyByName.get(key);keep.balance=(Number(keep.balance)||0)+(Number(a.balance)||0);d.txns.forEach(tx=>{if(tx.accountId===a.id)tx.accountId=keep.id;(tx.changes||[]).forEach(c=>{if(c.id===a.id)c.id=keep.id;});});d.accounts=d.accounts.filter(x=>x.id!==a.id);});
     return d;
   }catch(e){return {accounts:[],txns:[],monthlyIncomeTarget:0,monthDays:30}}
 }
@@ -985,25 +1024,25 @@ function setAccountFields(){
   let ty=$('aType').value;
   const show=(x,on)=>{const el=$(x);if(!el)return;el.classList.toggle('hidden',!on);el.style.display=on?'flex':'none';};
   show('aNameWrap',ty!=='cash');
-  show('aBalanceWrap',['bank','cash','loan','familygiven','familytaken','investment','gold','silver','land'].includes(ty));
+  show('aBalanceWrap',['bank','cash','loan','investment','gold','silver','land'].includes(ty));
+  if(ty==='familyloan')$('aBalance').value='0';
   show('aWeightWrap',['gold','silver','land'].includes(ty));
   show('aLimitWrap',ty==='card');
   show('aAvailWrap',ty==='card');
   show('aEmiWrap',ty==='loan');
   $('aName').required=ty!=='cash';
-  const nameLabelHi=['loan','familygiven','familytaken'].includes(ty)?'बैंक / व्यक्ति / लोन का नाम':ty==='card'?'बैंक / कार्ड का नाम':['gold','silver','land'].includes(ty)?'संपत्ति का नाम':ty==='investment'?'निवेश का नाम (जैसे PPF, FD, RD, NPS)':ty==='cash'?'नकद':'बैंक / खाते का नाम';
-  const nameLabelEn=['loan','familygiven','familytaken'].includes(ty)?'Bank / Person / Loan Name':ty==='card'?'Bank / Card Name':['gold','silver','land'].includes(ty)?'Asset Name':ty==='investment'?'Investment Name (e.g. PPF, FD, RD, NPS)':ty==='cash'?'Cash':'Bank / Account Name';
+  const nameLabelHi=['loan','familyloan'].includes(ty)?'बैंक / व्यक्ति / लोन का नाम':ty==='card'?'बैंक / कार्ड का नाम':['gold','silver','land'].includes(ty)?'संपत्ति का नाम':ty==='investment'?'निवेश का नाम (जैसे PPF, FD, RD, NPS)':ty==='cash'?'नकद':'बैंक / खाते का नाम';
+  const nameLabelEn=['loan','familyloan'].includes(ty)?'Bank / Person / Loan Name':ty==='card'?'Bank / Card Name':['gold','silver','land'].includes(ty)?'Asset Name':ty==='investment'?'Investment Name (e.g. PPF, FD, RD, NPS)':ty==='cash'?'Cash':'Bank / Account Name';
   $('aNameLabel').textContent=currentLang==='hi'?nameLabelHi:nameLabelEn;
-  const balLabelHi=['loan','familytaken'].includes(ty)?'वर्तमान उधार बकाया राशि (₹)':ty==='familygiven'?'वापस मिलने वाली राशि (₹)':ty==='cash'?'उपलब्ध नकद (₹)':['gold','silver','land'].includes(ty)?'कुल खरीद मूल्य (₹)':'वर्तमान बैलेंस (₹)';
-  const balLabelEn=['loan','familytaken'].includes(ty)?'Current Outstanding Loan Amount (₹)':ty==='familygiven'?'Amount to be Recovered (₹)':ty==='cash'?'Available Cash (₹)':['gold','silver','land'].includes(ty)?'Total Purchase Value (₹)':'Current Balance (₹)';
+  const balLabelHi=ty==='loan'?'वर्तमान उधार बकाया राशि (₹)':ty==='cash'?'उपलब्ध नकद (₹)':['gold','silver','land'].includes(ty)?'कुल खरीद मूल्य (₹)':'वर्तमान बैलेंस (₹)';
+  const balLabelEn=ty==='loan'?'Current Outstanding Loan Amount (₹)':ty==='cash'?'Available Cash (₹)':['gold','silver','land'].includes(ty)?'Total Purchase Value (₹)':'Current Balance (₹)';
   $('aBalanceLabel').textContent=currentLang==='hi'?balLabelHi:balLabelEn;
   if(ty==='cash')$('aName').value=currentLang==='hi'?'नकद':'Cash';
   const ph={
     bank: currentLang==='hi'?'जैसे SBI सैलरी खाता':'e.g. SBI Salary Account',
     card: currentLang==='hi'?'जैसे HDFC क्रेडिट कार्ड':'e.g. HDFC Credit Card',
     loan: currentLang==='hi'?'जैसे होम लोन, कार लोन':'e.g. Home Loan, Car Loan',
-    familygiven: currentLang==='hi'?'जैसे मामी, रिश्तेदार, मित्र का नाम':'e.g. Aunt, Relative, Friend Name',
-    familytaken: currentLang==='hi'?'जैसे मामी, रिश्तेदार, मित्र का नाम':'e.g. Aunt, Relative, Friend Name',
+    familyloan: currentLang==='hi'?'जैसे रवी, रिश्तेदार या मित्र का नाम':'e.g. Ravi, Relative or Friend Name',
     investment: currentLang==='hi'?'जैसे PPF, SBI FD, RD':'e.g. PPF, SBI FD, RD',
     gold: currentLang==='hi'?'जैसे गोल्ड कॉइन, गोल्ड ज्वेलरी':'e.g. Gold Coin, Gold Jewellery',
     silver: currentLang==='hi'?'जैसे सिल्वर कॉइन, सिल्वर ज्वेलरी':'e.g. Silver Coin, Silver Jewellery',
@@ -1017,6 +1056,7 @@ $('accountForm').addEventListener('submit',e=>{
   e.preventDefault();
   let ty=$('aType').value;
   if(ty==='cash'&&accounts('cash').length){alert(t('cash_acc_exists'));return}
+  if(ty==='familyloan'&&accounts('familyloan').some(x=>(x.name||'').trim().toLowerCase()===$('aName').value.trim().toLowerCase())){alert(currentLang==='hi'?'इस व्यक्ति का Family Loan खाता पहले से मौजूद है। उसी खाते का उपयोग करें।':'A Family Loan account for this person already exists. Use the existing account.');return}
   let a={id:id(),type:ty,name:ty==='cash'?(currentLang==='hi'?'नकद':'Cash'):$('aName').value.trim(),balance:Number($('aBalance').value)||0,weight:Number($('aWeight').value)||0,limit:Number($('aLimit').value)||0,available:Number($('aAvail').value)||0,emi:Number($('aEmi').value)||0};
   if(ty==='card'&&a.available>a.limit){alert(t('limit_exceed'));return}
   db.accounts.push(a);
@@ -1032,7 +1072,7 @@ function setTxnFields(){
     $('tToLabel').textContent=t('dr_deposit');
     $('tFromLabel').textContent=t('cr_source');
     fillSelect($('tToAccount'),accounts('bank').concat(accounts('cash')),t('deposit_into'));
-    let fa=accounts('bank').concat(accounts('cash'),accounts('card'));
+    let fa=accounts('bank').concat(accounts('cash'),accounts('card'),accounts('familyloan'));
     fa.push({id:'source_salary',name:t('salary')});
     accounts('incomesource').forEach(s=>fa.push({id:s.id,name:t('income_prefix')+s.name}));
     fillSelect($('tFromAccount'),fa,t('money_from'));
@@ -1041,7 +1081,7 @@ function setTxnFields(){
     show('tToWrap',true);show('tFromWrap',true);
     $('tToLabel').textContent=t('dr_card_loan');
     $('tFromLabel').textContent=t('cr_pay_from');
-    fillSelect($('tToAccount'),accounts('card').concat(accounts('loan'),accounts('familygiven'),accounts('familytaken')),t('sel_card_loan'));
+    fillSelect($('tToAccount'),accounts('card').concat(accounts('loan'),accounts('familyloan')),t('sel_card_loan'));
     fillSelect($('tFromAccount'),accounts('bank').concat(accounts('cash')),t('sel_bank_cash'));
     $('entryHint').textContent=t('hint_pay');
   }else if(ty==='expense'){
@@ -1061,7 +1101,7 @@ function setTxnFields(){
     ];
     let all=permanentOpts.concat(
       accounts('bank'),accounts('cash'),accounts('card'),
-      accounts('loan'),accounts('familytaken'),accounts('familygiven'),accounts('investment')
+      accounts('loan'),accounts('familyloan'),accounts('investment')
     );
     fillSelect($('tToAccount'),all,t('sel_dr'));
     fillSelect($('tFromAccount'),all,t('sel_cr'));
@@ -1070,7 +1110,7 @@ function setTxnFields(){
     show('tToWrap',true);show('tFromWrap',true);
     $('tToLabel').textContent=t('dr_family');
     $('tFromLabel').textContent=t('cr_family');
-    let fams=accounts('familygiven').concat(accounts('familytaken'));
+    let fams=accounts('familyloan');
     let src=accounts('bank').concat(accounts('cash'));
     fillSelect($('tToAccount'),fams.concat(src),t('sel_to'));
     fillSelect($('tFromAccount'),fams.concat(src),t('sel_from'));
@@ -1106,9 +1146,9 @@ $('txnForm').addEventListener('submit',e=>{
     if(!a)throw Error(t('select_account'));
     let old=a[field];
     if(field==='available'&&old+delta<-.001)throw Error(t('card_limit_short'));
-    if(field==='balance'&&old+delta<-.001)throw Error(label(a)+t('balance_short'));
+    if(field==='balance'&&old+delta<-.001&&a.type!=='familyloan')throw Error(label(a)+t('balance_short'));
     if(field==='weight'&&old+delta<-.001)throw Error(label(a)+t('qty_short'));
-    a[field]=Math.max(0,old+delta);
+    a[field]=a.type==='familyloan'&&field==='balance'?old+delta:Math.max(0,old+delta);
     changes.push({id:a.id,field,delta});
   }
   try{
@@ -1127,7 +1167,7 @@ $('txnForm').addEventListener('submit',e=>{
         desc=t('card_cash_wd');accountId=fromA.id;
       }else{
         change(toA,'balance',amt);accountId=toA.id;
-        if(fromA&&fromA.type!=='incomesource'){change(fromA,'balance',-amt);desc=t('transfer')+label(fromA)+t('from_word')+label(toA);}
+        if(fromA&&fromA.type!=='incomesource'){change(fromA,'balance',-amt);desc=fromA.type==='familyloan'?'Family loan received from '+label(fromA):t('transfer')+label(fromA)+t('from_word')+label(toA);}
         else if(sourceType==='source_salary'){isIncome=true;desc=t('salary_income');}
         else if(fromA&&fromA.type==='incomesource'){isIncome=true;desc=t('income_word')+fromA.name;categoryId=fromA.id;}
         else{throw Error(t('cr_error'));}
@@ -1137,6 +1177,7 @@ $('txnForm').addEventListener('submit',e=>{
       if(!fromA)throw Error(t('sel_src_from_short'));
       if(toA.id===fromA.id)throw Error(t('same_acc_pay'));
       if(toA.type==='card'){change(toA,'available',amt);desc=t('card_bill_pay');}
+      else if(toA.type==='familyloan'){change(toA,'balance',amt);desc='Family loan repayment to '+label(toA);}
       else{change(toA,'balance',-amt);desc=t('loan_emi_short');}
       change(fromA,'balance',-amt);accountId=toA.id;
     }else if(type==='expense'){
@@ -1155,7 +1196,8 @@ $('txnForm').addEventListener('submit',e=>{
 
       function applySmartAdjust(acc, side){
         if(!acc) return;
-        let isDebt = ['loan','familytaken'].includes(acc.type);
+        let isDebt = ['loan'].includes(acc.type);
+        if(acc.type==='familyloan'){if(hasPenalty)change(acc,'balance',-amt);else if(hasReward)change(acc,'balance',amt);else change(acc,'balance',side==='to'?amt:-amt);return;}
         if(acc.type==='card'){
           if(hasPenalty) change(acc,'available',-amt);
           else if(hasReward) change(acc,'available',amt);
@@ -1189,8 +1231,8 @@ $('txnForm').addEventListener('submit',e=>{
       if(!toA)throw Error(t('sel_to_short'));
       if(!fromA)throw Error(t('sel_from_short2'));
       if(toA.id===fromA.id)throw Error(t('same_acc_tr'));
-      if(toA.type==='familygiven'||toA.type==='familytaken'){change(toA,'balance',-amt);}else{change(toA,'balance',amt);}
-      change(fromA,'balance',-amt);
+      if(toA.type==='familyloan'){change(toA,'balance',amt);}else{change(toA,'balance',amt);}
+      if(fromA.type==='familyloan'){change(fromA,'balance',-amt);}else{change(fromA,'balance',-amt);}
       desc=t('family_loan_transfer');accountId=toA.id;
     }else if(type==='asset'){
       if(!toA)throw Error(t('sel_to_short'));
@@ -1224,9 +1266,12 @@ $('txnForm').addEventListener('submit',e=>{
   }
 });
 
+function familyReceivableTotal(){return accounts('familyloan').reduce((s,a)=>s+Math.max(0,Number(a.balance)||0),0)}
+function familyPayableTotal(){return accounts('familyloan').reduce((s,a)=>s+Math.max(0,-(Number(a.balance)||0)),0)}
+function totalLoanBalance(){return accounts('loan').reduce((s,a)=>s+Number(a.balance||0),0)+familyPayableTotal()}
 function networth(){
-  let pos=accounts('bank').concat(accounts('investment'),accounts('gold'),accounts('silver'),accounts('land'),accounts('familygiven')).reduce((s,a)=>s+Number(a.balance||0),0)+accounts('cash').reduce((s,a)=>s+Number(a.balance||0),0);
-  let neg=accounts('card').reduce((s,a)=>s+(a.limit-a.available),0)+accounts('loan').concat(accounts('familytaken')).reduce((s,a)=>s+Number(a.balance||0),0);
+  let pos=accounts('bank').concat(accounts('investment'),accounts('gold'),accounts('silver'),accounts('land'),accounts('familyloan')).reduce((s,a)=>s+Number(a.balance||0),0)+accounts('cash').reduce((s,a)=>s+Number(a.balance||0),0);
+  let neg=accounts('card').reduce((s,a)=>s+(a.limit-a.available),0)+accounts('loan').reduce((s,a)=>s+Number(a.balance||0),0);
   return pos-neg;
 }
 function totalCashBank(){return accounts('bank').reduce((s,a)=>s+a.balance,0)+accounts('cash').reduce((s,a)=>s+a.balance,0)}
@@ -1285,9 +1330,9 @@ function hideMonthSavingDetail(){ $('monthSavingDetail')?.classList.add('hidden'
 function renderHome(){
   let m=[
     [t('bank_cash'),totalCashBank(),t('bank_cash_desc')],
-    [t('fam_given_short'),accounts('familygiven').reduce((s,a)=>s+a.balance,0),t('fam_given_desc')],
+    [t('fam_given_short'),familyReceivableTotal(),t('fam_given_desc')],
     [t('card_due'),totalCardDebt(),t('card_due_desc')],
-    [t('loan_due'),accounts('loan').concat(accounts('familytaken')).reduce((s,a)=>s+a.balance,0),t('loan_due_desc')]
+    [t('loan_due'),totalLoanBalance(),t('loan_due_desc')]
   ];
   $('homeMetrics').innerHTML=m.map((x,i)=>`<button type="button" class="card metric" onclick="showMetricDetail(${i})"><small>${x[0]}</small><strong>${money(x[1])}</strong><div class="sub">${x[2]}</div><div class="tap-hint">${t('tap_details')}</div></button>`).join('');
   const saving=monthToDateSaving(), savingTile=$('monthSavingTile'), savingValue=$('monthSavingValue');
@@ -1321,7 +1366,7 @@ function renderHome(){
 let metricDetailReturn=0;
 function showMetricDetail(which){
   metricDetailReturn=which;let box=$('metricDetail');
-  let cards=accounts('card'),loans=accounts('loan').concat(accounts('familytaken'));
+  let cards=accounts('card'),loans=accounts('loan');
   let rows=[],title='';
   const line=(name,amount,extra='',id0='')=>`<div class="item row account-row" ${id0?`onclick="showAccountTxns('${id0}')"`:''}><div><strong>${esc(name)}</strong>${extra?`<div class="muted">${esc(extra)}</div>`:''}</div><strong>${money(amount)}</strong></div>`;
   if(which===0){
@@ -1330,9 +1375,9 @@ function showMetricDetail(which){
     rows.push(`<div class="item row"><strong>${t('total_available')}</strong><strong>${money(totalCashBank())}</strong></div>`);
   }else if(which===1){
     title=t('fam_given');
-    rows=accounts('familygiven').map(a=>line(label(a),a.balance,t('fam_given_desc'),a.id));
+    rows=accounts('familyloan').filter(a=>Number(a.balance)>0).map(a=>line(label(a),a.balance,t('fam_given_desc'),a.id));
     if(!rows.length)rows.push(`<div class="empty">${t('no_fam_loan')}</div>`);
-    rows.push(`<div class="item row"><strong>${t('total_recoverable')}</strong><strong>${money(accounts('familygiven').reduce((s,a)=>s+a.balance,0))}</strong></div>`);
+    rows.push(`<div class="item row"><strong>${t('total_recoverable')}</strong><strong>${money(familyReceivableTotal())}</strong></div>`);
   }else if(which===2){
     title=t('card_details');
     if(cards.length){
@@ -1341,17 +1386,17 @@ function showMetricDetail(which){
     rows.push(`<div class="item row"><strong>${t('total_card_due')}</strong><strong>${money(totalCardDebt())}</strong></div>`);
   }else if(which===3){
     title=t('loan_details');
-    rows.push(`<div class="cardbrand-grid loan-kind-grid"><button type="button" class="cardbrand-tile" onclick="loanDetail('bank',this)"><span class="cardbrand-logo">🏦</span><strong>${t('bank_loan')}</strong></button><button type="button" class="cardbrand-tile" onclick="loanDetail('family',this)"><span class="cardbrand-logo">👤</span><strong>${t('family_loan')}</strong></button></div><div id="loanDetailList"></div><div class="item row"><strong>${t('total_loan')}</strong><strong>${money(loans.reduce((s,a)=>s+a.balance,0))}</strong></div>`);
+    rows.push(`<div class="cardbrand-grid loan-kind-grid"><button type="button" class="cardbrand-tile" onclick="loanDetail('bank',this)"><span class="cardbrand-logo">🏦</span><strong>${t('bank_loan')}</strong></button><button type="button" class="cardbrand-tile" onclick="loanDetail('family',this)"><span class="cardbrand-logo">👤</span><strong>${t('family_loan')}</strong></button></div><div id="loanDetailList"></div><div class="item row"><strong>${t('total_loan')}</strong><strong>${money(totalLoanBalance())}</strong></div>`);
   }else{
     title=t('networth_details');
     rows=[
       line(t('bank_cash'),totalCashBank()),
-      line(t('given_to_family'),accounts('familygiven').reduce((s,a)=>s+a.balance,0)),
+      line(t('given_to_family'),familyReceivableTotal()),
       line(t('gold'),accounts('gold').reduce((s,a)=>s+a.balance,0)),
       line(t('silver'),accounts('silver').reduce((s,a)=>s+a.balance,0)),
       line(t('land'),accounts('land').reduce((s,a)=>s+a.balance,0)),
       line(t('card_due'),-totalCardDebt()),
-      line(t('loan_due'),-loans.reduce((s,a)=>s+a.balance,0)),
+      line(t('loan_due'),-totalLoanBalance()),
       `<div class="item row"><strong>${t('networth')}</strong><strong class="${networth()<0?'negative':'positive'}">${money(networth())}</strong></div>`
     ];
   }
@@ -1364,8 +1409,8 @@ function showMetricDetail(which){
 function loanDetail(kind,btn){
   let target=$('loanDetailList');if(!target)return;
   document.querySelectorAll('#metricDetail .loan-kind-grid button').forEach(b=>b.classList.toggle('active',b===btn));
-  let arr=(kind==='bank'?accounts('loan'):accounts('familytaken'));
-  target.innerHTML=arr.map(a=>`<button type="button" class="account-detail-tile" onclick="showAccountTxns('${a.id}')"><span class="account-detail-icon">${kind==='bank'?'🏦':'👤'}</span><span class="account-detail-name"><strong>${esc(label(a))}</strong><small>${kind==='bank'?t('bank_loan'):t('family_loan')}</small></span><strong>${money(a.balance)}</strong></button>`).join('')||`<div class="empty">${t('nothing')}</div>`;
+  let arr=(kind==='bank'?accounts('loan'):accounts('familyloan').filter(a=>Number(a.balance)<0));
+  target.innerHTML=arr.map(a=>`<button type="button" class="account-detail-tile" onclick="showAccountTxns('${a.id}')"><span class="account-detail-icon">${kind==='bank'?'🏦':'👤'}</span><span class="account-detail-name"><strong>${esc(label(a))}</strong><small>${kind==='bank'?t('bank_loan'):t('family_loan')}</small></span><strong>${money(kind==='bank'?a.balance:Math.abs(a.balance))}</strong></button>`).join('')||`<div class="empty">${t('nothing')}</div>`;
 }
 function cashBankDetail(kind,btn){
   let target=$('cashBankAccountList');if(!target)return;
@@ -1383,8 +1428,8 @@ function showAccountTxns(id0){
 
 function renderAccounts(){
   const row=a=>{
-    let typeLabel = a.type==='bank'?t('bank_salary'):a.type==='card'?t('credit_card'):a.type==='loan'?t('bank_loan'):a.type==='familygiven'?t('fam_loan_given'):a.type==='familytaken'?t('fam_loan_taken'):a.type==='investment'?t('deposit_acc'):a.type==='cash'?t('cash'):a.type==='gold'?t('gold'):a.type==='silver'?t('silver'):a.type==='land'?t('land'):t('other');
-    return `<div class="item"><div class="row"><div><strong>${esc(label(a))}${a.closed?`<span class="closed-label">${t('closed')}</span>`:''}</strong><div class="muted">${esc(typeLabel)}</div></div><strong>${money(a.type==='card'?a.limit-a.available:a.balance)}${['gold','silver','land'].includes(a.type)?' <small>('+a.weight+'g)</small>':''}</strong></div><div class="actions" style="margin-top:8px">${a.closed?`<button class="btn secondary small" onclick="reopenAccount('${a.id}')">${t('reactivate')}</button><button class="btn danger small" onclick="deleteAccount('${a.id}')">${t('delete_permanently')}</button>`:`<button class="btn secondary small" onclick="editAccount('${a.id}')">${t('edit')}</button><button class="btn danger small" onclick="deleteAccount('${a.id}')">${t('close_delete')}</button>`}</div></div>`;
+    let typeLabel = a.type==='bank'?t('bank_salary'):a.type==='card'?t('credit_card'):a.type==='loan'?t('bank_loan'):a.type==='familyloan'?t('family_loan'):a.type==='investment'?t('deposit_acc'):a.type==='cash'?t('cash'):a.type==='gold'?t('gold'):a.type==='silver'?t('silver'):a.type==='land'?t('land'):t('other');
+    return `<div class="item"><div class="row"><div><strong>${esc(label(a))}${a.closed?`<span class="closed-label">${t('closed')}</span>`:''}</strong><div class="muted">${esc(typeLabel)}</div></div><strong>${money(a.type==='card'?a.limit-a.available:a.type==='familyloan'?Math.abs(a.balance):a.balance)}${['gold','silver','land'].includes(a.type)?' <small>('+a.weight+'g)</small>':''}</strong></div><div class="actions" style="margin-top:8px">${a.closed?`<button class="btn secondary small" onclick="reopenAccount('${a.id}')">${t('reactivate')}</button><button class="btn danger small" onclick="deleteAccount('${a.id}')">${t('delete_permanently')}</button>`:`<button class="btn secondary small" onclick="editAccount('${a.id}')">${t('edit')}</button><button class="btn danger small" onclick="deleteAccount('${a.id}')">${t('close_delete')}</button>`}</div></div>`;
   };
   let realAccounts=db.accounts.filter(a=>a.type!=='category'&&a.type!=='incomesource');
   let active=realAccounts.filter(a=>!a.closed);
@@ -1406,7 +1451,7 @@ function txnHTML(x){
 let passMode='all';
 function renderHistory(){
   fillSelect($('fCategory'),accounts('category'),t('all_cat_short'));
-  fillSelect($('fAccount'),db.accounts.filter(a=>['bank','card','loan','cash','familygiven','familytaken','investment','gold','silver','land'].includes(a.type)),t('all_acc_short'));
+  fillSelect($('fAccount'),db.accounts.filter(a=>['bank','card','loan','cash','familyloan','investment','gold','silver','land'].includes(a.type)),t('all_acc_short'));
   let months=lastMonths();
   $('fMonth').innerHTML=`<option value="">${t('all_6m')}</option>`+months.map(m=>`<option value="${m}">${monthLabel(m)}</option>`).join('');
   let tx=db.txns.filter(x=>months.includes(monthKey(x.date)));
@@ -1420,7 +1465,7 @@ function renderHistory(){
   if(from)tx=tx.filter(x=>x.date>=from);
   if(to)tx=tx.filter(x=>x.date<=to);
   if(passMode!=='all')tx=tx.filter(x=>{
-    let match=a=>a&&(passMode==='bank'?a.type==='bank':passMode==='card'?a.type==='card':passMode==='cash'?a.type==='cash':['loan','familygiven','familytaken'].includes(a.type));
+    let match=a=>a&&(passMode==='bank'?a.type==='bank':passMode==='card'?a.type==='card':passMode==='cash'?a.type==='cash':['loan','familyloan'].includes(a.type));
     return match(acct(x.accountId))||(x.changes||[]).some(c=>match(acct(c.id)));
   });
   tx.sort((a,b)=>b.date.localeCompare(a.date));
@@ -1446,7 +1491,7 @@ function getFilteredTxnsForDownload(){
   if(from)tx=tx.filter(x=>x.date>=from);
   if(to)tx=tx.filter(x=>x.date<=to);
   if(passMode!=='all')tx=tx.filter(x=>{
-    let match=a=>a&&(passMode==='bank'?a.type==='bank':passMode==='card'?a.type==='card':passMode==='cash'?a.type==='cash':['loan','familygiven','familytaken'].includes(a.type));
+    let match=a=>a&&(passMode==='bank'?a.type==='bank':passMode==='card'?a.type==='card':passMode==='cash'?a.type==='cash':['loan','familyloan'].includes(a.type));
     return match(acct(x.accountId))||(x.changes||[]).some(c=>match(acct(c.id)));
   });
   return tx.sort((a,b)=>a.date.localeCompare(b.date));
@@ -1563,7 +1608,7 @@ function networthAtMonthEnd(m){
   let bank=0,cash=0,invest=0,card=0,loan=0;
   for(let a of allAccounts()){
     let bal=Number(a.balance)||0;
-    if(['bank','cash','investment','gold','silver','land','familygiven'].includes(a.type)){
+    if(['bank','cash','investment','gold','silver','land','familyloan'].includes(a.type)){
       let later=db.txns.filter(x=>monthKey(x.date)>m&&(x.changes||[]).some(c=>c.id===a.id));
       for(let x of later)for(let c of x.changes||[])if(c.id===a.id&&c.field==='balance')bal-=c.delta;
       if(a.type==='bank')bank+=bal;else if(a.type==='cash')cash+=bal;else invest+=bal;
@@ -1571,7 +1616,7 @@ function networthAtMonthEnd(m){
       let avail=Number(a.available)||0;
       for(let x of db.txns.filter(x=>monthKey(x.date)>m&&(x.changes||[]).some(c=>c.id===a.id)))for(let c of x.changes||[])if(c.id===a.id&&c.field==='available')avail-=c.delta;
       card+=Number(a.limit||0)-avail;
-    }else if(['loan','familytaken'].includes(a.type)){
+    }else if(a.type==='loan'){
       for(let x of db.txns.filter(x=>monthKey(x.date)>m&&(x.changes||[]).some(c=>c.id===a.id)))for(let c of x.changes||[])if(c.id===a.id&&c.field==='balance')bal-=c.delta;
       loan+=bal;
     }
@@ -1636,7 +1681,7 @@ function editAccount(i){
   let v=prompt(promptText,a.type==='card'?a.available:a.balance);
   if(v===null)return;
   let n=Number(v);
-  if(!Number.isFinite(n)||n<0){alert(t('enter_valid_amt'));return}
+  if(!Number.isFinite(n)||(n<0&&a.type!=='familyloan')){alert(t('enter_valid_amt'));return}
   if(a.type==='card'&&n>a.limit){alert(t('limit_exceed'));return}
   if(a.type==='card')a.available=n;else a.balance=n;
   save();
@@ -1706,7 +1751,7 @@ async function exportData() {
   }
 }
 
-function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.accounts)||!Array.isArray(d.txns))throw Error();d.accounts=d.accounts.map(a=>({rate:0,limit:0,available:0,emi:0,weight:0,...a}));d.txns=d.txns.map(t=>({...t,changes:Array.isArray(t.changes)?t.changes:[]}));if(confirm(t('load_backup_confirm'))){db=d;save();alert(t('backup_loaded'))}}catch(err){alert(t('invalid_backup'))}e.target.value=''};r.readAsText(f)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.accounts)||!Array.isArray(d.txns))throw Error();d.accounts=d.accounts.map(a=>({rate:0,limit:0,available:0,emi:0,weight:0,...a}));d.txns=d.txns.map(t=>({...t,changes:Array.isArray(t.changes)?t.changes:[]}));const oldTakenIds=new Set(d.accounts.filter(a=>a.type==='familytaken').map(a=>a.id));d.accounts.forEach(a=>{if(a.type==='familygiven'){a.type='familyloan';a.balance=Math.abs(Number(a.balance)||0)}else if(a.type==='familytaken'){a.type='familyloan';a.balance=-Math.abs(Number(a.balance)||0)}});d.txns.forEach(tx=>(tx.changes||[]).forEach(c=>{if(oldTakenIds.has(c.id)&&c.field==='balance')c.delta=-c.delta}));const famMap=new Map();d.accounts.filter(a=>a.type==='familyloan').forEach(a=>{const k=(a.name||'').trim().toLowerCase();if(!k)return;if(!famMap.has(k)){famMap.set(k,a);return}const keep=famMap.get(k);keep.balance=(Number(keep.balance)||0)+(Number(a.balance)||0);d.txns.forEach(tx=>{if(tx.accountId===a.id)tx.accountId=keep.id;(tx.changes||[]).forEach(c=>{if(c.id===a.id)c.id=keep.id})});d.accounts=d.accounts.filter(x=>x.id!==a.id)});if(confirm(t('load_backup_confirm'))){db=d;save();alert(t('backup_loaded'))}}catch(err){alert(t('invalid_backup'))}e.target.value=''};r.readAsText(f)}
 function nextDate(day){if(!day)return null;let now=new Date(),d=new Date(now.getFullYear(),now.getMonth(),Math.min(day,new Date(now.getFullYear(),now.getMonth()+1,0).getDate()));if(d<new Date(now.getFullYear(),now.getMonth(),now.getDate()))d=new Date(now.getFullYear(),now.getMonth()+1,Math.min(day,new Date(now.getFullYear(),now.getMonth()+2,0).getDate()));return d}
 function renderTools(){
   let items=[];
@@ -1940,7 +1985,7 @@ function renderSmartTransactions(){
   let summary=`<div class="item row"><div><strong>${t('total_income')}</strong><div class="muted">${inc.length} ${t('income_entries')}</div></div><strong class="positive">${money(incSum)}</strong></div><div class="item row"><div><strong>${t('total_expense')}</strong><div class="muted">${ex.length} ${t('expense_entries')}</div></div><strong class="negative">${money(expSum)}</strong></div>`;
   out.innerHTML=summary+(tx.map(txnHTML).join('')||`<div class="empty">${t('nothing_period')}</div>`);
 }
-function initSmartCalendar(){fillSelect($('smartCat'),accounts('category'),t('all_cats'));fillSelect($('smartAccount'),db.accounts.filter(a=>['bank','card','loan','cash','familygiven','familytaken','investment','gold','silver','land'].includes(a.type)),t('all_accs'));['smartCat','smartAccount','smartType'].forEach(id=>$(id)?.addEventListener('change',renderSmartTransactions));renderSmartCalendar();renderSmartTransactions()}
+function initSmartCalendar(){fillSelect($('smartCat'),accounts('category'),t('all_cats'));fillSelect($('smartAccount'),db.accounts.filter(a=>['bank','card','loan','cash','familyloan','investment','gold','silver','land'].includes(a.type)),t('all_accs'));['smartCat','smartAccount','smartType'].forEach(id=>$(id)?.addEventListener('change',renderSmartTransactions));renderSmartCalendar();renderSmartTransactions()}
 
 function passbookView(which){$('passView').classList.toggle('active',which==='view');$('passEdit').classList.toggle('active',which==='edit');$('passSaving').classList.toggle('active',which==='saving');document.querySelectorAll('#history > .passbook-tabs .subtile').forEach((b,i)=>b.classList.toggle('active',({view:0,edit:1,saving:2})[which]===i));if(which==='edit')renderHistoryEdit();else if(which==='view')renderHistory();else savingDetail('income')}
 function passFilterMode(mode,btn){passMode=mode;document.querySelectorAll('#passView .mini-tabs button').forEach(b=>b.classList.toggle('active',b===btn));renderHistory()}
@@ -2053,12 +2098,18 @@ window.addEventListener('resize',()=>{if($('home')?.classList.contains('active')
   window.addEventListener('DOMContentLoaded', () => {
     setTimeout(initAdMob, 1200);
 
-    const txnForm = document.getElementById('txnForm');
-    if (txnForm) {
-      txnForm.addEventListener('submit', () => {
-        setTimeout(() => { if(window.showAppVideoAd) window.showAppVideoAd(); }, 400);
+    // Interstitial ads are intentionally not shown after saving an Entry.
+    // Show one when the user opens the Passbook section instead.
+    const drawerLinks = document.querySelectorAll('.drawer-link');
+    drawerLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (link.dataset.page === 'history') {
+          setTimeout(() => {
+            if (window.showAppVideoAd) window.showAppVideoAd();
+          }, 500);
+        }
       });
-    }
+    });
 
     const origDownload = window.downloadStatement;
     if (typeof origDownload === 'function') {
