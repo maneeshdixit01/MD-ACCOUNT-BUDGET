@@ -1,4 +1,3 @@
-
 name: Build Signed Android App with Custom Logo & AdMob
 
 on:
@@ -96,6 +95,44 @@ jobs:
           sed -i 's|</application>|    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-5831881293330144~2578300444"/>\n    </application>|g' android/app/src/main/AndroidManifest.xml
 
           npx cap sync android
+
+      - name: Enable R8 Minification & ProGuard Rules for Safe Obfuscation
+        run: |
+          cat << 'EOF' > android/app/proguard-rules.pro
+          -keepattributes *Annotation*,JavascriptInterface
+          -keep class com.getcapacitor.** { *; }
+          -dontwarn com.getcapacitor.**
+          -keep class com.google.android.gms.ads.** { *; }
+          -keep class com.google.ads.** { *; }
+          -dontwarn com.google.android.gms.ads.**
+          EOF
+
+          if [ -f "android/app/build.gradle" ]; then
+            node -e '
+              const fs = require("fs");
+              const p = "android/app/build.gradle";
+              let g = fs.readFileSync(p, "utf8");
+              if (/minifyEnabled\s+false/.test(g)) {
+                g = g.replace(/minifyEnabled\s+false/g, "minifyEnabled true");
+              }
+              if (!/minifyEnabled\s+true/.test(g)) {
+                g = g.replace(
+                  /release\s*\{/,
+                  "release {\n            minifyEnabled true\n            proguardFiles getDefaultProguardFile(\x27proguard-android-optimize.txt\x27), \x27proguard-rules.pro\x27"
+                );
+              } else if (!/proguard-rules\.pro/.test(g)) {
+                g = g.replace(
+                  /minifyEnabled\s+true/,
+                  "minifyEnabled true\n            proguardFiles getDefaultProguardFile(\x27proguard-android-optimize.txt\x27), \x27proguard-rules.pro\x27"
+                );
+              }
+              if (/shrinkResources\s+false/.test(g)) {
+                g = g.replace(/shrinkResources\s+false/g, "shrinkResources true");
+              }
+              fs.writeFileSync(p, g, "utf8");
+            '
+            grep -nE "minifyEnabled|shrinkResources|proguardFiles" android/app/build.gradle || true
+          fi
 
       - name: Install Android SDK Platform 36
         run: |
