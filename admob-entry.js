@@ -2,7 +2,7 @@ import { AdMob } from '@capacitor-community/admob';
 import { Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 
-async function requestUMP ConsentAndInit(adMobPlugin) {
+async function requestUMPConsentAndInit(adMobPlugin) {
   const plugin = adMobPlugin || AdMob;
   if (!plugin) return { consentStatus: 'UNKNOWN' };
 
@@ -24,6 +24,6 @@ async function requestUMP ConsentAndInit(adMobPlugin) {
 }
 
 window.MDAdMob = AdMob;
-window.MDRequestUMPConsent = requestUMP ConsentAndInit;
+window.MDRequestUMPConsent = requestUMPConsentAndInit;
 window.MDFilesystem = Filesystem;
 window.MDShare = Share;
