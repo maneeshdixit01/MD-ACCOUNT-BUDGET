@@ -96,7 +96,17 @@ jobs:
             npx capacitor-assets generate --android
           fi
 
-          sed -i 's|</application>|    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-5831881293330144~2578300444"/>\n    </application>|g' android/app/src/main/AndroidManifest.xml
+          node -e '
+            const fs = require("fs");
+            const p = "android/app/src/main/AndroidManifest.xml";
+            let xml = fs.readFileSync(p, "utf8");
+            const meta = `    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-5831881293330144~2578300444"/>`;
+            if (!xml.includes("com.google.android.gms.ads.APPLICATION_ID")) {
+              xml = xml.replace("</application>", meta + "\n    </application>");
+              fs.writeFileSync(p, xml, "utf8");
+            }
+          '
+          grep -n "com.google.android.gms.ads.APPLICATION_ID" android/app/src/main/AndroidManifest.xml
 
           npx cap sync android
 
@@ -106,9 +116,12 @@ jobs:
           -keepattributes *Annotation*,JavascriptInterface
           -keep class com.getcapacitor.** { *; }
           -dontwarn com.getcapacitor.**
+          -keep class ee.forgr.** { *; }
           -keep class com.google.android.gms.ads.** { *; }
           -keep class com.google.ads.** { *; }
+          -keep class com.google.android.ump.** { *; }
           -dontwarn com.google.android.gms.ads.**
+          -dontwarn com.google.android.ump.**
           EOF
 
           if [ -f "android/app/build.gradle" ]; then
