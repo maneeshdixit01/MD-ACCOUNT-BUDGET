@@ -2069,12 +2069,36 @@ window.addEventListener('resize',()=>{if($('home')?.classList.contains('active')
   let AdMobPlugin = null;
   let interstitialReady = false;
   let rewardedReady = false;
+  let initAttempts = 0;
+
+  window.__mdAdmobDiag = {
+    appId: ADMOB_APP_ID,
+    pluginFound: false,
+    initialized: false,
+    bannerShown: false,
+    interstitialReady: false,
+    rewardedReady: false,
+    lastError: null,
+    steps: []
+  };
+
+  function logStep(step, ok, detail) {
+    const entry = { t: new Date().toISOString(), step, ok, detail: detail || '' };
+    window.__mdAdmobDiag.steps.push(entry);
+    if (!ok) window.__mdAdmobDiag.lastError = step + ': ' + (detail || 'failed');
+    console.log('[AdMobDiag]', step, ok, detail || '');
+  }
+
+  window.getAdMobDiag = function() {
+    return JSON.stringify(window.__mdAdmobDiag, null, 2);
+  };
 
   async function ensureUMPConsent() {
     if (!AdMobPlugin) return;
     try {
       if (typeof window.MDRequestUMPConsent === 'function') {
-        await window.MDRequestUMPConsent(AdMobPlugin);
+        const res = await window.MDRequestUMPConsent(AdMobPlugin);
+        logStep('ump_helper', true, JSON.stringify(res || {}));
         return;
       }
       if (typeof AdMobPlugin.requestConsentInfo === 'function') {
@@ -2087,20 +2111,37 @@ window.addEventListener('resize',()=>{if($('home')?.classList.contains('active')
         ) {
           await AdMobPlugin.showConsentForm();
         }
+        logStep('ump_direct', true, JSON.stringify(info || {}));
       }
     } catch (e) {
-      console.log('UMP consent info:', e);
+      logStep('ump_error', false, e && (e.message || String(e)));
     }
   }
 
   async function initAdMob() {
+    initAttempts += 1;
     const cap = window.Capacitor;
-    if (!cap || !cap.Plugins || !cap.Plugins.AdMob) return;
-    AdMobPlugin = cap.Plugins.AdMob;
+    const plugin = cap && cap.Plugins && cap.Plugins.AdMob;
+
+    if (!plugin) {
+      window.__mdAdmobDiag.pluginFound = false;
+      logStep('plugin_missing', false, 'Attempt ' + initAttempts);
+      if (initAttempts < 3) {
+        setTimeout(initAdMob, 2000);
+      }
+      return;
+    }
+
+    AdMobPlugin = plugin;
+    window.__mdAdmobDiag.pluginFound = true;
+    logStep('plugin_found', true, 'Attempt ' + initAttempts);
 
     try {
       await ensureUMPConsent();
+
       await AdMobPlugin.initialize({ initializeForTesting: false });
+      window.__mdAdmobDiag.initialized = true;
+      logStep('initialize', true, 'live_mode');
 
       await AdMobPlugin.showBanner({
         adId: ADMOB_BANNER_ID,
@@ -2108,12 +2149,14 @@ window.addEventListener('resize',()=>{if($('home')?.classList.contains('active')
         position: 'BOTTOM_CENTER',
         margin: 0
       });
+      window.__mdAdmobDiag.bannerShown = true;
       document.body.style.paddingBottom = '120px';
+      logStep('show_banner', true, ADMOB_BANNER_ID);
 
       await preloadInterstitial();
       await preloadRewarded();
     } catch (e) {
-      console.log('AdMob init info:', e);
+      logStep('init_or_banner_error', false, e && (e.message || String(e)));
     }
   }
 
@@ -2122,7 +2165,13 @@ window.addEventListener('resize',()=>{if($('home')?.classList.contains('active')
     try {
       await AdMobPlugin.prepareInterstitial({ adId: ADMOB_INTERSTITIAL_ID });
       interstitialReady = true;
-    } catch (e) { interstitialReady = false; }
+      window.__mdAdmobDiag.interstitialReady = true;
+      logStep('prepare_interstitial', true, ADMOB_INTERSTITIAL_ID);
+    } catch (e) {
+      interstitialReady = false;
+      window.__mdAdmobDiag.interstitialReady = false;
+      logStep('prepare_interstitial_error', false, e && (e.message || String(e)));
+    }
   }
 
   async function preloadRewarded() {
@@ -2130,7 +2179,13 @@ window.addEventListener('resize',()=>{if($('home')?.classList.contains('active')
     try {
       await AdMobPlugin.prepareRewardVideoAd({ adId: ADMOB_REWARDED_ID });
       rewardedReady = true;
-    } catch (e) { rewardedReady = false; }
+      window.__mdAdmobDiag.rewardedReady = true;
+      logStep('prepare_rewarded', true, ADMOB_REWARDED_ID);
+    } catch (e) {
+      rewardedReady = false;
+      window.__mdAdmobDiag.rewardedReady = false;
+      logStep('prepare_rewarded_error', false, e && (e.message || String(e)));
+    }
   }
 
   window.showAppVideoAd = async function() {
@@ -2139,26 +2194,36 @@ window.addEventListener('resize',()=>{if($('home')?.classList.contains('active')
       if (interstitialReady) {
         await AdMobPlugin.showInterstitial();
         interstitialReady = false;
+        window.__mdAdmobDiag.interstitialReady = false;
+        logStep('show_interstitial', true, '');
         setTimeout(preloadInterstitial, 2000);
-      } else { preloadInterstitial(); }
-    } catch (e) { preloadInterstitial(); }
+      } else {
+        await preloadInterstitial();
+      }
+    } catch (e) {
+      logStep('show_interstitial_error', false, e && (e.message || String(e)));
+      preloadInterstitial();
+    }
   };
 
   window.showAppRewardAd = async function(onSuccess) {
-    if (!AdMobPlugin) { if(onSuccess) onSuccess(); return; }
+    if (!AdMobPlugin) { if (onSuccess) onSuccess(); return; }
     try {
       if (rewardedReady) {
         await AdMobPlugin.showRewardVideoAd();
         rewardedReady = false;
+        window.__mdAdmobDiag.rewardedReady = false;
+        logStep('show_rewarded', true, '');
         setTimeout(preloadRewarded, 2000);
-        if(onSuccess) onSuccess();
+        if (onSuccess) onSuccess();
       } else {
-        preloadRewarded();
-        if(onSuccess) onSuccess();
+        await preloadRewarded();
+        if (onSuccess) onSuccess();
       }
     } catch (e) {
+      logStep('show_rewarded_error', false, e && (e.message || String(e)));
       preloadRewarded();
-      if(onSuccess) onSuccess();
+      if (onSuccess) onSuccess();
     }
   };
 
